@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101915">
+  <title>Modo de emergência — RoboGuard</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/resposta.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner emergency-header">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>RoboGuard</a>
+      <a class="repo-link" href="/" id="back-to-identification">Voltar à identificação</a>
+    </div>
+  </header>
+  <main id="principal" class="layout emergency-layout">
+    <section class="intro" aria-labelledby="response-title">
+      <h1 id="response-title">Modo de emergência</h1>
+      <p class="offline-state" data-offline role="status"></p>
+    </section>
+
+    <section class="panel response emergency-actions" aria-labelledby="actions-title">
+      <div class="panel-header">
+        <h2 id="actions-title">Proteja as pessoas primeiro</h2>
+        <p>Se houver perigo imediato ou feridos, contate o serviço de emergência local de um lugar seguro.</p>
+      </div>
+      <div class="checklist" id="emergency-checklist">
+        <label>
+          <input type="checkbox">
+          <span><strong>Afaste-se da área de movimento.</strong> Avise quem estiver perto e mantenha a distância enquanto o risco persistir.</span>
+        </label>
+        <label>
+          <input type="checkbox">
+          <span><strong>Avise a equipe responsável pelo local.</strong> Informe a localização do equipamento, o que está ocorrendo e se há pessoas em risco.</span>
+        </label>
+        <label>
+          <input type="checkbox">
+          <span><strong>Deixe a operação com pessoal treinado.</strong> Operadores autorizados podem seguir a parada de emergência prevista para o equipamento, a partir de um local seguro.</span>
+        </label>
+        <label>
+          <input type="checkbox">
+          <span><strong>Registre o que observou depois de estar em segurança.</strong> Use as informações já disponíveis e encaminhe o registro à equipe que atender o incidente.</span>
+        </label>
+      </div>
+      <button class="button secondary" id="copy-plan" type="button">Copiar checklist</button>
+      <p class="status" id="plan-status" role="status"></p>
+    </section>
+
+    <section class="panel response" aria-labelledby="report-title">
+      <div class="panel-header">
+        <h2 id="report-title">Registrar incidente</h2>
+        <p>Crie um arquivo de texto no seu aparelho para encaminhar à equipe responsável.</p>
+      </div>
+      <div class="report-fields">
+        <div class="field">
+          <label for="incident-time">Data e horário local <span>(opcional)</span></label>
+          <input id="incident-time" type="datetime-local">
+        </div>
+        <div class="field">
+          <label for="incident-location">Local ou referência <span>(opcional)</span></label>
+          <input id="incident-location" maxlength="160" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="incident-robot">Equipamento observado <span>(opcional)</span></label>
+          <input id="incident-robot" maxlength="160" autocomplete="off">
+        </div>
+        <div class="field report-observation">
+          <label for="incident-observation">O que você observou?</label>
+          <textarea id="incident-observation" rows="4" maxlength="1600"></textarea>
+        </div>
+      </div>
+      <button class="button primary" id="save-incident" type="button">Baixar registro</button>
+      <p class="status" id="incident-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

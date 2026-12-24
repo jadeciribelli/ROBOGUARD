@@ -119,3 +119,20 @@ select, .field input { width: 100%; min-height: 42px; border: 1px solid #4a5d50;
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.urgent { color: #291709; background: #f3c1a0; }
+.urgent:hover { background: #ffdabd; }
+.offline-state { color: var(--muted); font-size: .85rem; margin-top: .65rem; }
+.offline-state:empty { display: none; }
+.emergency-layout { max-width: 900px; }
+.emergency-actions { border-color: #875e48; }
+.emergency-actions .panel-header p { color: var(--attention); }
+.emergency-header { flex-wrap: nowrap; }
+.report-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+.report-observation { grid-column: 1 / -1; }
+.field textarea { display: block; width: 100%; background: #151f19; border: 1px solid #4a5d50; border-radius: 8px; padding: .6rem .7rem; color: var(--text); font: inherit; resize: vertical; }
+@media (max-width: 470px) {
+  .report-fields { grid-template-columns: minmax(0, 1fr); }
+  .emergency-header { min-height: 68px; gap: .75rem; }
+  .emergency-header .repo-link { white-space: normal; text-align: right; }
+}

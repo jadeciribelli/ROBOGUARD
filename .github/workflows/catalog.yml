@@ -18,3 +18,4 @@ jobs:
       - run: python3 catalog.py validate
       - run: python3 -m py_compile app.py
       - run: node --check web/app.js
+      - run: node --check web/resposta.js && node --check web/offline.js

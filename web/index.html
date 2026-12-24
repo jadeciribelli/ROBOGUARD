@@ -7,6 +7,7 @@
   <title>RoboGuard — Análise de robôs</title>
   <link rel="stylesheet" href="/app.css">
   <script src="/app.js" defer></script>
+  <script src="/resposta.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#principal">Ir para o conteúdo</a>
@@ -16,7 +17,7 @@
       <nav aria-label="Navegação principal">
         <a href="#identificacao">Identificação</a>
         <a href="#avisos">Avisos</a>
-        <a href="#resposta">Resposta</a>
+        <a href="/resposta">Modo de emergência</a>
       </nav>
       <a class="repo-link" href="https://github.com/jadeciribelli/ROBOGUARD">GitHub</a>
     </div>
@@ -71,12 +72,13 @@
         <p class="privacy"><span aria-hidden="true"></span> A instância processa os quadros sem guardar a mídia.</p>
       </section>
 
-      <aside class="panel incident-preview" aria-labelledby="incident-preview-title">
+      <aside class="panel incident-preview" id="resposta" aria-labelledby="incident-preview-title">
         <img src="/inspection.webp" alt="" width="680" height="450">
         <div class="incident-copy">
           <h2 id="incident-preview-title">Robô fora de controle?</h2>
           <p>Afaste-se do equipamento e avise as pessoas próximas. Acione a equipe responsável pelo local.</p>
-          <a class="button secondary" href="#resposta">Abrir plano de resposta <span aria-hidden="true">↓</span></a>
+          <a class="button urgent" href="/resposta">Abrir modo de emergência</a>
+          <p class="offline-state" data-offline role="status"></p>
         </div>
       </aside>
     </div>
@@ -102,34 +104,6 @@
       <div class="advisory-list" id="advisory-list"></div>
     </section>
 
-    <section class="panel response" id="resposta" aria-labelledby="response-title">
-      <div class="panel-header">
-        <div>
-          <h2 id="response-title">Resposta a incidentes</h2>
-          <p>Checklist para uma suspeita de ataque ou movimento inesperado.</p>
-        </div>
-      </div>
-      <div class="checklist">
-        <label>
-          <input type="checkbox">
-          <span><strong>Proteja as pessoas</strong> Afaste-se da área de movimento, alerte quem estiver perto e acione a emergência local se houver risco imediato.</span>
-        </label>
-        <label>
-          <input type="checkbox">
-          <span><strong>Avise o operador responsável</strong> Informe onde está o robô, o comportamento observado e o horário. Use um canal de emergência do local.</span>
-        </label>
-        <label>
-          <input type="checkbox">
-          <span><strong>Siga o procedimento oficial de parada</strong> Se você for operador treinado e autorizado, siga a parada de emergência prevista pelo fabricante, a partir de um local seguro.</span>
-        </label>
-        <label>
-          <input type="checkbox">
-          <span><strong>Registre e encaminhe</strong> Quando a área estiver segura, anote o modelo, o horário e o que ocorreu. Encaminhe o registro à equipe responsável pelo equipamento.</span>
-        </label>
-      </div>
-      <button class="button secondary" id="copy-plan" type="button">Copiar checklist</button>
-      <p class="status" id="plan-status" role="status"></p>
-    </section>
   </main>
   <footer class="footer">
     <span>RoboGuard</span>

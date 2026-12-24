@@ -16,6 +16,8 @@ Abra `http://localhost:3000`. Você pode enviar mídia, tirar uma foto ou gravar
 
 Para consultar avisos, confirme o componente instalado no equipamento. A comparação opcional de versão usa faixas simples no formato `X.Y.Z`. O painel de resposta inclui uma lista copiável de ações de segurança e orienta operadores autorizados a consultar o procedimento oficial de parada do equipamento.
 
+O botão **Modo de emergência** abre `/resposta`. Após uma visita em HTTPS ou em `localhost`, aguarde a indicação de disponibilidade offline. Com o cache ativo, o mesmo navegador pode abrir a página inicial ou `/resposta` sem conexão e acessar o checklist. O registro do incidente pode ser baixado como arquivo de texto, criado no aparelho. O texto só é mantido no formulário aberto ou no arquivo que você decidir baixar. A leitura de etiquetas e a consulta ao catálogo usam a conexão com a instância.
+
 O navegador envia somente os quadros de análise à instância. O servidor descarta os quadros depois da leitura e não chama serviços externos para analisá-los. A configuração padrão escuta em loopback. Use HTTPS e controle de acesso para hospedar o aplicativo para outras pessoas.
 
 ## Consultar o catálogo

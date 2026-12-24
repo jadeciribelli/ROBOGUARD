@@ -447,14 +447,4 @@ componentSelect.addEventListener("change", () => {
 });
 versionInput.addEventListener("input", renderAdvisories);
 window.addEventListener("pagehide", resetMedia);
-$("copy-plan").addEventListener("click", async () => {
-  const items = [...document.querySelectorAll(".checklist label span")];
-  const plan = ["RoboGuard — Resposta a incidentes", ...items.map((item, index) => `${index + 1}. ${item.textContent.trim()}`)].join("\n");
-  try {
-    await navigator.clipboard.writeText(plan);
-    $("plan-status").textContent = "Checklist copiado.";
-  } catch {
-    $("plan-status").textContent = "A cópia automática está indisponível. Selecione o texto do checklist para copiar.";
-  }
-});
 loadCatalog();
