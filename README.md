@@ -4,6 +4,20 @@ Open-source robotics cybersecurity, threat intelligence and vulnerability databa
 
 O catálogo inicial reúne avisos de segurança do eProsima Fast DDS, um middleware usado em sistemas ROS 2. Cada registro traz o CVE, o impacto, as versões afetadas, a ação recomendada e as fontes públicas. Compare a versão do componente instalada no seu sistema com as faixas publicadas.
 
+## Usar o aplicativo
+
+Instale Python 3.10 ou superior e Tesseract OCR com o idioma `eng`. Em distribuições Debian e Ubuntu, os pacotes são `tesseract-ocr` e `tesseract-ocr-eng`. Execute na raiz do repositório.
+
+```sh
+python3 app.py
+```
+
+Abra `http://localhost:3000`. Você pode enviar mídia, tirar uma foto ou gravar até 15 segundos sem áudio. A câmera requer permissão do navegador e uma página em `localhost` ou HTTPS. A leitura procura texto legível da etiqueta em uma foto ou em até três quadros de um vídeo. Confirme o modelo manualmente. Se o Tesseract estiver indisponível, o catálogo e a seleção manual continuam acessíveis.
+
+Para consultar avisos, confirme o componente instalado no equipamento. A comparação opcional de versão usa faixas simples no formato `X.Y.Z`. O painel de resposta inclui uma lista copiável de ações de segurança e orienta operadores autorizados a consultar o procedimento oficial de parada do equipamento.
+
+O navegador envia somente os quadros de análise à instância. O servidor descarta os quadros depois da leitura e não chama serviços externos para analisá-los. A configuração padrão escuta em loopback. Use HTTPS e controle de acesso para hospedar o aplicativo para outras pessoas.
+
 ## Consultar o catálogo
 
 Leia o [catálogo no GitHub](data/advisories.json) ou execute os comandos abaixo na raiz do repositório com Python 3.10 ou superior.
