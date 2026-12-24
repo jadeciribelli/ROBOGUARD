@@ -1,0 +1,33 @@
+name: Aviso do catálogo
+description: Sugira a inclusão ou correção de um aviso de segurança publicado.
+body:
+  - type: markdown
+    attributes:
+      value: Use este formulário para avisos que já são públicos. Para falhas inéditas, siga a [política de segurança](https://github.com/jadeciribelli/ROBOGUARD/security/policy).
+  - type: input
+    id: cve
+    attributes:
+      label: Identificador CVE
+      placeholder: CVE-AAAA-NNNN
+    validations:
+      required: true
+  - type: input
+    id: componente
+    attributes:
+      label: Componente
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Inclusão ou correção proposta
+      description: Indique o impacto, as versões afetadas e a ação recomendada conforme as informações disponíveis.
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes oficiais públicas
+      description: Inclua links para o registro CVE e para o aviso do fornecedor ou do CERT, quando houver.
+    validations:
+      required: true

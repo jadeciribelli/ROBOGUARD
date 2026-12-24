@@ -1,0 +1,16 @@
+name: Sugestão de melhoria
+description: Proponha uma melhoria no código, na documentação ou no catálogo.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: necessidade
+    attributes:
+      label: Que necessidade a melhoria atende?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Qual mudança você propõe?
+    validations:
+      required: true

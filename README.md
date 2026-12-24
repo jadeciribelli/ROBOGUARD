@@ -18,10 +18,6 @@ O filtro por componente aceita parte do nome. Quando usados juntos, os filtros p
 
 ## Contribuir
 
-Para propor um aviso, adicione um registro em `data/advisories.json`. Use um CVE publicado e cite a fonte oficial das versões afetadas e da correção. Descreva o impacto e a ação recomendada em português e mantenha as faixas de versões conforme a fonte. Para avisos sem versão afetada ou correção confirmada, registre essa informação explicitamente no campo correspondente.
+Você pode ajudar adicionando um aviso público, revisando registros ou melhorando a documentação e o código. Comece pelo [guia de contribuição](CONTRIBUTING.md) ou [abra uma issue](https://github.com/jadeciribelli/ROBOGUARD/issues/new/choose).
 
-```sh
-python3 catalog.py validate
-```
-
-O GitHub Actions executa essa validação em pull requests e em envios à branch `main`.
+Consulte também o [código de conduta](CODE_OF_CONDUCT.md) e a [política de segurança](SECURITY.md).

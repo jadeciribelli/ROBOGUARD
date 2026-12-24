@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Comunicação de uma falha de segurança
+    url: https://github.com/jadeciribelli/ROBOGUARD/security/policy
+    about: Veja como comunicar falhas inéditas e compartilhar informações sensíveis em privado.
