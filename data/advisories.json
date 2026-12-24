@@ -1,0 +1,33 @@
+[
+  {
+    "id": "CVE-2024-28231",
+    "component": "eProsima Fast DDS",
+    "severity": "CRITICAL",
+    "summary": "Falha de segurança de memória que pode comprometer a disponibilidade de um serviço que usa Fast DDS.",
+    "affected_versions": [
+      "< 2.6.8",
+      ">= 2.7.0, < 2.10.4",
+      ">= 2.11.0, < 2.12.2",
+      ">= 2.13.0, < 2.13.4"
+    ],
+    "mitigation": "Atualize para uma versão corrigida e compatível com a sua distribuição. A descrição oficial indica 2.6.8, 2.10.4, 2.12.3, 2.13.4 e 2.14.0. A faixa estruturada da série 2.12 diverge da descrição. Para essa série, use a 2.12.3 ou superior.",
+    "references": [
+      "https://www.cve.org/CVERecord?id=CVE-2024-28231",
+      "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-9m2j-qw67-ph4w"
+    ]
+  },
+  {
+    "id": "CVE-2021-38425",
+    "component": "eProsima Fast DDS",
+    "severity": "HIGH",
+    "summary": "O componente pode amplificar tráfego de rede e contribuir para a indisponibilidade de serviços.",
+    "affected_versions": [
+      "< 2.4.0"
+    ],
+    "mitigation": "Atualize para uma versão compatível que inclua a correção presente na 2.4.0. O fornecedor recomenda aplicar os patches mais recentes do Fast DDS.",
+    "references": [
+      "https://www.cve.org/CVERecord?id=CVE-2021-38425",
+      "https://www.cisa.gov/uscert/ics/advisories/icsa-21-315-02"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+name: Erro no RoboGuard
+description: Relate um problema comum no código ou no uso do catálogo.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Se o problema envolver uma suspeita de vulnerabilidade, siga a [política de segurança](https://github.com/jadeciribelli/ROBOGUARD/security/policy).
+  - type: textarea
+    id: comportamento
+    attributes:
+      label: O que aconteceu e o que você esperava?
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como observar o problema?
+      description: Inclua o comando usado, a saída relevante, a versão do Python e o sistema operacional. Remova dados sensíveis.
+    validations:
+      required: true
