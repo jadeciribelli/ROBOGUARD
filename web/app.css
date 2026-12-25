@@ -71,6 +71,8 @@ nav a:hover, .repo-link:hover { color: var(--text); }
 .media-area { background: #0b110e; border-radius: 12px; overflow: hidden; }
 .media-area > * { display: block; width: 100%; max-height: 390px; object-fit: contain; }
 .media-actions { justify-content: flex-start; margin-top: .8rem; }
+.camera-source { margin-top: .8rem; }
+.camera-source select { max-width: 100%; }
 
 .manual { border-top: 1px solid var(--line); margin-top: 1.15rem; padding-top: 1rem; }
 .manual label, .field label { display: block; font-size: .86rem; font-weight: 640; margin-bottom: .4rem; }
@@ -130,6 +132,13 @@ select, .field input { width: 100%; min-height: 42px; border: 1px solid #4a5d50;
 .emergency-header { flex-wrap: nowrap; }
 .report-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1rem; }
 .report-observation { grid-column: 1 / -1; }
+.evacuation-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .7rem; margin: .8rem 0; }
+.evacuation-list > div { border: 1px solid var(--line); border-radius: 8px; padding: .65rem .8rem; }
+.evacuation-list dt { color: var(--muted); font-size: .82rem; }
+.evacuation-list dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+.evacuation-edit { margin-top: .8rem; }
+.evacuation-edit summary { color: var(--green); cursor: pointer; font-weight: 640; }
+.evacuation-edit .report-fields { margin-top: .8rem; }
 .field textarea { display: block; width: 100%; background: #151f19; border: 1px solid #4a5d50; border-radius: 8px; padding: .6rem .7rem; color: var(--text); font: inherit; resize: vertical; }
 @media (max-width: 470px) {
   .report-fields { grid-template-columns: minmax(0, 1fr); }

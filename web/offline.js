@@ -1,7 +1,7 @@
 "use strict";
 
 const prefix = "roboguard-emergencia-";
-const cacheName = `${prefix}1`;
+const cacheName = `${prefix}2`;
 const responsePath = "/resposta";
 const staticPaths = ["/app.css", "/resposta.js"];
 

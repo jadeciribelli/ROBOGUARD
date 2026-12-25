@@ -30,11 +30,11 @@
       <div class="checklist" id="emergency-checklist">
         <label>
           <input type="checkbox">
-          <span><strong>Afaste-se da área de movimento.</strong> Avise quem estiver perto e mantenha a distância enquanto o risco persistir.</span>
+          <span><strong>Afaste-se da área de risco.</strong> Siga as saídas sinalizadas e a orientação da equipe local. No caso de um drone em situação de risco, procure abrigo se puder chegar até ele com segurança.</span>
         </label>
         <label>
           <input type="checkbox">
-          <span><strong>Avise a equipe responsável pelo local.</strong> Informe a localização do equipamento, o que está ocorrendo e se há pessoas em risco.</span>
+          <span><strong>Avise a equipe responsável pelo local.</strong> Informe onde o equipamento foi observado, o que está ocorrendo e se há pessoas em risco.</span>
         </label>
         <label>
           <input type="checkbox">
@@ -47,6 +47,34 @@
       </div>
       <button class="button secondary" id="copy-plan" type="button">Copiar checklist</button>
       <p class="status" id="plan-status" role="status"></p>
+    </section>
+
+    <section class="panel response" aria-labelledby="evacuation-title">
+      <div class="panel-header">
+        <h2 id="evacuation-title">Saídas e ponto de encontro</h2>
+        <p>Cadastre com antecedência as saídas sinalizadas do local. Durante uma emergência, siga as orientações da equipe responsável pela evacuação.</p>
+      </div>
+      <p id="evacuation-empty" class="muted">Nenhum plano salvo neste navegador.</p>
+      <dl class="evacuation-list" id="evacuation-saved" hidden></dl>
+      <details id="evacuation-edit" class="evacuation-edit">
+        <summary>Configurar plano do local</summary>
+        <div class="report-fields">
+          <div class="field">
+            <label for="evacuation-primary">Saída principal</label>
+            <input id="evacuation-primary" maxlength="160" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="evacuation-alternative">Saída alternativa</label>
+            <input id="evacuation-alternative" maxlength="160" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="evacuation-meeting">Ponto de encontro</label>
+            <input id="evacuation-meeting" maxlength="160" autocomplete="off">
+          </div>
+        </div>
+        <button class="button primary" id="evacuation-save" type="button">Salvar neste navegador</button>
+      </details>
+      <p class="status" id="evacuation-status" role="status"></p>
     </section>
 
     <section class="panel response" aria-labelledby="report-title">

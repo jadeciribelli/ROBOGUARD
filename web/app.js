@@ -7,6 +7,7 @@ const status = $("capture-status");
 const photo = $("photo-preview");
 const video = $("video-preview");
 const camera = $("camera-preview");
+const cameraDevice = $("camera-device");
 const robotSelect = $("robot-select");
 const componentSelect = $("component-select");
 const versionInput = $("component-version");
@@ -156,6 +157,8 @@ function closeCamera() {
   camera.srcObject = null;
   camera.hidden = true;
   $("camera-controls").hidden = true;
+  $("camera-source").hidden = true;
+  cameraDevice.disabled = false;
   recordButton.textContent = "Gravar vídeo";
   $("take-photo").disabled = false;
 }
@@ -240,7 +243,28 @@ async function useMedia(file) {
   }
 }
 
-async function openCamera() {
+async function listCameras() {
+  const current = stream;
+  if (!current || !navigator.mediaDevices.enumerateDevices) return;
+  try {
+    const devices = (await navigator.mediaDevices.enumerateDevices()).filter(({ kind, deviceId }) => kind === "videoinput" && deviceId);
+    if (current !== stream) return;
+    const track = current.getVideoTracks()[0];
+    const active = track.getSettings().deviceId;
+    const available = devices.map(({ deviceId, label }, index) => option(deviceId, label || `Câmera ${index + 1}`));
+    const hasActive = devices.some(({ deviceId }) => active === deviceId);
+    if (!hasActive) {
+      available.unshift(option("", track.label || "Câmera atual"));
+    }
+    cameraDevice.replaceChildren(...available);
+    cameraDevice.value = hasActive ? active : "";
+    $("camera-source").hidden = !devices.length;
+  } catch {
+    if (current === stream) $("camera-source").hidden = true;
+  }
+}
+
+async function openCamera(deviceId = "") {
   if (!navigator.mediaDevices?.getUserMedia) {
     status.textContent = "Câmera indisponível aqui. Use HTTPS ou envie a mídia da câmera do aparelho.";
     return;
@@ -250,7 +274,9 @@ async function openCamera() {
   status.textContent = "Aguardando acesso à câmera…";
   try {
     const input = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      video: deviceId ? { deviceId: { exact: deviceId } } : {
+        facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 },
+      },
       audio: false,
     });
     if (generation !== mediaGeneration) {
@@ -263,7 +289,13 @@ async function openCamera() {
     $("media-area").hidden = false;
     dropArea.hidden = true;
     $("camera-controls").hidden = false;
-    status.textContent = "Enquadre o rótulo do equipamento de um local seguro.";
+    status.textContent = "A câmera está ativa. Observe de um local seguro.";
+    input.getVideoTracks()[0].addEventListener("ended", () => {
+      if (stream !== input) return;
+      resetMedia();
+      status.textContent = "A câmera foi desconectada. Reconecte a fonte ou envie a mídia salva.";
+    });
+    listCameras();
   } catch {
     if (generation === mediaGeneration) status.textContent = "Acesso à câmera indisponível. Verifique a permissão ou envie uma foto.";
   }
@@ -323,6 +355,7 @@ function toggleRecording() {
       recording = null;
       recordButton.textContent = "Gravar vídeo";
       $("take-photo").disabled = false;
+      cameraDevice.disabled = false;
       const clip = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
       if (clip.size) useMedia(clip);
       else status.textContent = "Nenhum quadro foi gravado. Tente novamente.";
@@ -333,12 +366,14 @@ function toggleRecording() {
       recording = null;
       recordButton.textContent = "Gravar vídeo";
       $("take-photo").disabled = false;
+      cameraDevice.disabled = false;
       status.textContent = "Falha na gravação. Tente tirar uma foto ou enviar um vídeo.";
     });
     recorder.start();
     recording = recorder;
     recordButton.textContent = "Encerrar gravação";
     $("take-photo").disabled = true;
+    cameraDevice.disabled = true;
     status.textContent = "Gravando sem áudio. Limite de 15 segundos.";
     recordTimer = setTimeout(() => {
       if (recorder.state === "recording") recorder.stop();
@@ -434,7 +469,9 @@ dropArea.addEventListener("drop", (event) => {
   dropArea.classList.remove("dragging");
   if (event.dataTransfer.files[0]) useMedia(event.dataTransfer.files[0]);
 });
-$("open-camera").addEventListener("click", openCamera);
+$("open-camera").addEventListener("click", () => openCamera());
+cameraDevice.addEventListener("change", () => openCamera(cameraDevice.value));
+navigator.mediaDevices?.addEventListener("devicechange", listCameras);
 $("close-camera").addEventListener("click", resetMedia);
 $("remove-media").addEventListener("click", resetMedia);
 $("take-photo").addEventListener("click", takePhoto);

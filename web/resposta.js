@@ -8,19 +8,18 @@ async function prepareOffline() {
     return;
   }
   const ready = "Modo de emergência disponível offline neste navegador.";
-  if (navigator.serviceWorker.controller) {
-    offlineStatus.textContent = ready;
-    return;
-  }
+  const alreadyReady = Boolean(navigator.serviceWorker.controller);
+  if (alreadyReady) offlineStatus.textContent = ready;
+  if (alreadyReady && !navigator.onLine) return;
   const wait = setTimeout(() => {
-    offlineStatus.textContent = "O acesso offline ainda não foi confirmado neste navegador.";
+    if (!alreadyReady) offlineStatus.textContent = "O acesso offline ainda não foi confirmado neste navegador.";
   }, 10000);
   try {
     await navigator.serviceWorker.register("/offline.js");
     await navigator.serviceWorker.ready;
     offlineStatus.textContent = ready;
   } catch {
-    offlineStatus.textContent = "O acesso offline está indisponível neste navegador.";
+    if (!alreadyReady) offlineStatus.textContent = "O acesso offline está indisponível neste navegador.";
   } finally {
     clearTimeout(wait);
   }
@@ -69,7 +68,58 @@ function downloadIncident() {
   status.textContent = "Registro preparado. Confira os downloads do navegador.";
 }
 
+function prepareEvacuationPlan() {
+  const editor = document.getElementById("evacuation-edit");
+  if (!editor) return;
+  const key = "roboguard-evacuation-plan";
+  const labels = [["primary", "Saída principal"], ["alternative", "Saída alternativa"], ["meeting", "Ponto de encontro"]];
+  const fields = labels.map(([id, label]) => [id, label, document.getElementById(`evacuation-${id}`)]);
+  const list = document.getElementById("evacuation-saved");
+  const empty = document.getElementById("evacuation-empty");
+  const status = document.getElementById("evacuation-status");
+
+  function render(plan) {
+    list.replaceChildren();
+    for (const [id, label, input] of fields) {
+      const value = typeof plan?.[id] === "string" ? plan[id] : "";
+      input.value = value;
+      if (!value) continue;
+      const group = document.createElement("div");
+      const title = document.createElement("dt");
+      title.textContent = label;
+      const description = document.createElement("dd");
+      description.textContent = value;
+      group.append(title, description);
+      list.append(group);
+    }
+    list.hidden = !list.childElementCount;
+    empty.hidden = !list.hidden;
+  }
+
+  try {
+    render(JSON.parse(localStorage.getItem(key)));
+  } catch {
+    status.textContent = "O plano salvo está indisponível neste navegador.";
+  }
+
+  document.getElementById("evacuation-save").addEventListener("click", () => {
+    const plan = Object.fromEntries(fields.map(([id, , input]) => [id, input.value.trim()]));
+    const hasRoutes = Object.values(plan).some(Boolean);
+    try {
+      if (hasRoutes) localStorage.setItem(key, JSON.stringify(plan));
+      else localStorage.removeItem(key);
+      render(plan);
+      editor.open = false;
+      editor.querySelector("summary").focus();
+      status.textContent = hasRoutes ? "Plano salvo neste navegador." : "Plano removido deste navegador.";
+    } catch {
+      status.textContent = "Não foi possível salvar o plano neste navegador.";
+    }
+  });
+}
+
 prepareOffline();
+prepareEvacuationPlan();
 
 const backLink = document.getElementById("back-to-identification");
 if (backLink) {

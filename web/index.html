@@ -53,6 +53,11 @@
           <video id="video-preview" controls playsinline preload="metadata" hidden></video>
           <video id="camera-preview" autoplay muted playsinline aria-label="Prévia da câmera" hidden></video>
         </div>
+        <div class="field camera-source" id="camera-source" hidden>
+          <label for="camera-device">Fonte de vídeo</label>
+          <select id="camera-device"></select>
+          <p class="muted">Câmeras USB, térmicas e infravermelhas compatíveis aparecem nesta lista.</p>
+        </div>
         <div class="actions media-actions" id="camera-controls" hidden>
           <button type="button" class="button primary" id="take-photo">Tirar foto</button>
           <button type="button" class="button secondary" id="record-video">Gravar vídeo</button>
