@@ -16,3 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 catalog.py validate
+      - run: python3 -m py_compile app.py
+      - run: node --check web/app.js
+      - run: node --check web/resposta.js && node --check web/offline.js
+      - run: node --check web/install.js && python3 -m json.tool web/manifest.webmanifest >/dev/null

@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!app.py
+!catalog.py
+!data/
+!data/advisories.json
+!data/robots.json
+!web/
+!web/*.html
+!web/*.css
+!web/*.js
+!web/*.webmanifest
+!web/icon-*.png
+!web/inspection.webp

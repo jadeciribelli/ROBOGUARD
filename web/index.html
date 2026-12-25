@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101915">
+  <meta name="apple-mobile-web-app-title" content="RoboGuard">
+  <title>RoboGuard — Robôs e drones</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script src="/app.js" defer></script>
+  <script src="/resposta.js" defer></script>
+  <script src="/install.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#principal"><span class="mark" aria-hidden="true"></span>RoboGuard</a>
+      <nav aria-label="Navegação principal">
+        <a href="#identificacao">Identificação</a>
+        <a href="#avisos">Avisos</a>
+        <a href="/resposta">Modo de emergência</a>
+      </nav>
+      <a class="repo-link" href="https://github.com/jadeciribelli/ROBOGUARD">GitHub</a>
+    </div>
+  </header>
+  <main id="principal" class="layout">
+    <section class="intro intro-actions" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Análise de robôs e drones</h1>
+        <p>Identifique o modelo pela etiqueta e consulte avisos de segurança e ações de proteção.</p>
+      </div>
+      <button type="button" class="button secondary" id="install-app" hidden>Instalar RoboGuard</button>
+    </section>
+
+    <div class="workspace">
+      <section class="panel capture" id="identificacao" aria-labelledby="capture-title">
+        <div class="panel-header">
+          <div>
+            <h2 id="capture-title">Identificar modelo</h2>
+            <p>Use uma foto ou um vídeo em que a marca e o modelo estejam legíveis.</p>
+          </div>
+        </div>
+
+        <input type="file" id="upload" accept="image/*,video/*" hidden>
+        <div class="drop-area" id="drop-area">
+          <div class="scan-symbol" aria-hidden="true"><i></i></div>
+          <strong>Arraste uma foto ou vídeo aqui</strong>
+          <span>JPG, PNG, WebP ou vídeo compatível · até 100 MB</span>
+          <div class="actions">
+            <button type="button" class="button primary" id="choose-file">Escolher arquivo</button>
+            <button type="button" class="button secondary" id="open-camera">Abrir câmera</button>
+          </div>
+        </div>
+
+        <div id="media-area" class="media-area" hidden>
+          <img id="photo-preview" alt="Foto selecionada para análise" hidden>
+          <video id="video-preview" controls playsinline preload="metadata" hidden></video>
+          <video id="camera-preview" autoplay muted playsinline aria-label="Prévia da câmera" hidden></video>
+        </div>
+        <div class="field camera-source" id="camera-source" hidden>
+          <label for="camera-device">Fonte de vídeo</label>
+          <select id="camera-device"></select>
+          <p class="muted">Câmeras USB, térmicas e infravermelhas compatíveis aparecem nesta lista.</p>
+        </div>
+        <div class="actions media-actions" id="camera-controls" hidden>
+          <button type="button" class="button primary" id="take-photo">Tirar foto</button>
+          <button type="button" class="button secondary" id="record-video">Gravar vídeo</button>
+          <button type="button" class="button quiet" id="close-camera">Fechar câmera</button>
+        </div>
+        <div class="actions media-actions" id="media-controls" hidden>
+          <button type="button" class="button primary" id="analyze">Ler etiqueta</button>
+          <button type="button" class="button quiet" id="remove-media">Remover mídia</button>
+        </div>
+        <p class="status" id="capture-status" role="status" aria-live="polite"></p>
+        <div class="suggestions" id="suggestions" hidden></div>
+        <div class="manual">
+          <label for="robot-select">Selecionar ou confirmar o modelo</label>
+          <select id="robot-select"><option value="">Modelo ainda não confirmado</option></select>
+          <section id="robot-details" class="equipment-profile" aria-label="Ficha do equipamento" hidden></section>
+        </div>
+        <p class="privacy"><span aria-hidden="true"></span> A instância processa os quadros sem guardar a mídia.</p>
+      </section>
+
+      <aside class="panel incident-preview" id="resposta" aria-labelledby="incident-preview-title">
+        <img src="/inspection.webp" alt="" width="680" height="450">
+        <div class="incident-copy">
+          <h2 id="incident-preview-title">Robô fora de controle?</h2>
+          <p>Afaste-se do equipamento e avise as pessoas próximas. Acione a equipe responsável pelo local.</p>
+          <a class="button urgent" href="/resposta">Abrir modo de emergência</a>
+          <p class="offline-state" data-offline role="status"></p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="panel advisories" id="avisos" aria-labelledby="advisories-title">
+      <div class="panel-header">
+        <div>
+          <h2 id="advisories-title">Avisos de segurança</h2>
+          <p>Confirme o software instalado para consultar os avisos publicados no catálogo.</p>
+        </div>
+      </div>
+      <div class="software">
+        <div class="field">
+          <label for="component-select">Componente instalado</label>
+          <select id="component-select"><option value="">Componente não confirmado</option></select>
+        </div>
+        <div class="field">
+          <label for="component-version">Versão instalada <span>(opcional)</span></label>
+          <input id="component-version" placeholder="Ex.: 2.13.0" autocomplete="off" spellcheck="false" disabled>
+        </div>
+      </div>
+      <p id="advisory-status" class="status" role="status">Carregando catálogo…</p>
+      <div class="advisory-list" id="advisory-list"></div>
+    </section>
+
+  </main>
+  <dialog id="install-help" class="panel install-help" aria-labelledby="install-help-title">
+    <h2 id="install-help-title">Instalar RoboGuard</h2>
+    <p id="install-guidance"></p>
+    <button class="button secondary" id="close-install" type="button">Fechar</button>
+  </dialog>
+  <footer class="footer">
+    <span>RoboGuard</span>
+    <a href="https://github.com/jadeciribelli/ROBOGUARD">Projeto de código aberto</a>
+  </footer>
+</body>
+</html>

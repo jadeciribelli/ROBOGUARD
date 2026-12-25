@@ -10,6 +10,7 @@
       ">= 2.11.0, < 2.12.2",
       ">= 2.13.0, < 2.13.4"
     ],
+    "uncertain_versions": ["2.12.2"],
     "mitigation": "Atualize para uma versão corrigida e compatível com a sua distribuição. A descrição oficial indica 2.6.8, 2.10.4, 2.12.3, 2.13.4 e 2.14.0. A faixa estruturada da série 2.12 diverge da descrição. Para essa série, use a 2.12.3 ou superior.",
     "references": [
       "https://www.cve.org/CVERecord?id=CVE-2024-28231",

@@ -48,6 +48,13 @@ def load_catalog(path: Path) -> list[dict]:
             if url.scheme != "https" or not url.hostname:
                 raise ValueError(f"{cve}: referência deve ser uma URL HTTPS ({reference})")
 
+        uncertain_versions = record.get("uncertain_versions", [])
+        if not isinstance(uncertain_versions, list) or any(
+            not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)
+            for version in uncertain_versions
+        ):
+            raise ValueError(f"{cve}: uncertain_versions deve listar versões no formato X.Y.Z")
+
     return records
 
 
