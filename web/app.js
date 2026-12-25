@@ -53,13 +53,17 @@ function renderRobot() {
   const details = $("robot-details");
   const robot = catalog?.robots.find(({ id }) => id === robotSelect.value);
   details.hidden = !robot;
+  details.replaceChildren();
   if (robot) {
-    details.replaceChildren(
-      document.createTextNode(`${robot.manufacturer} · `),
-      sourceLink(robot.documentation, "Documentação oficial"),
-    );
-  } else {
-    details.replaceChildren();
+    details.append(textElement("h3", `${robot.manufacturer} · ${robot.model}`));
+    if (robot.category) {
+      details.append(textElement("p", robot.category, "equipment-category"), textElement("p", robot.overview));
+    }
+    const advisoryLink = textElement("a", "Consultar avisos por software");
+    advisoryLink.href = "#avisos";
+    const links = textElement("div", "", "equipment-links");
+    links.append(sourceLink(robot.documentation, "Documentação oficial"), advisoryLink);
+    details.append(links);
   }
 }
 
@@ -104,7 +108,7 @@ function renderAdvisories() {
   const component = componentSelect.value;
   versionInput.disabled = !component;
   if (!component) {
-    notice.textContent = "Consulte o painel do equipamento ou confirme com seu operador qual software está instalado.";
+    notice.textContent = "Confirme qual software está instalado com o operador ou na documentação da sua versão. Consulte as fontes oficiais para alertas além dos já catalogados.";
     return;
   }
   const advisories = catalog.advisories.filter((advisory) => advisory.component === component);

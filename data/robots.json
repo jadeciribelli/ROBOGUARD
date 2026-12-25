@@ -18,6 +18,8 @@
     "model": "Go2",
     "manufacturer": "Unitree",
     "aliases": ["unitree go2", "unitree go 2", "go2 unitree"],
+    "category": "Robô quadrúpede terrestre",
+    "overview": "Plataforma móvel para pesquisa e desenvolvimento. O modelo da etiqueta ajuda a localizar o manual e os procedimentos do operador.",
     "documentation": "https://github.com/unitreerobotics/unitree_sdk2"
   },
   {
@@ -25,6 +27,8 @@
     "model": "G1",
     "manufacturer": "Unitree",
     "aliases": ["unitree g1", "unitree g 1", "g1 unitree"],
+    "category": "Robô humanoide",
+    "overview": "Plataforma humanoide para pesquisa e desenvolvimento. Em um local de trabalho, consulte o procedimento de operação e isolamento da área definido pela equipe responsável.",
     "documentation": "https://github.com/unitreerobotics/unitree_sdk2"
   },
   {
@@ -32,6 +36,26 @@
     "model": "Spot",
     "manufacturer": "Boston Dynamics",
     "aliases": ["boston dynamics spot", "spot boston dynamics"],
+    "category": "Robô quadrúpede terrestre",
+    "overview": "Plataforma móvel usada para inspeção e coleta de dados. Consulte a documentação da versão em uso e os protocolos do local.",
     "documentation": "https://github.com/boston-dynamics/spot-sdk"
+  },
+  {
+    "id": "dji-mavic-3-enterprise",
+    "model": "Mavic 3 Enterprise",
+    "manufacturer": "DJI",
+    "aliases": ["mavic 3 enterprise", "mavic 3e", "dji mavic 3e"],
+    "category": "Drone profissional",
+    "overview": "Aeronave multirrotor usada para mapeamento e inspeção. Confirme a variante antes de consultar a documentação e o firmware.",
+    "documentation": "https://enterprise.dji.com/mavic-3-enterprise"
+  },
+  {
+    "id": "parrot-anafi-ai",
+    "model": "ANAFI Ai",
+    "manufacturer": "Parrot",
+    "aliases": ["anafi ai", "parrot anafi ai"],
+    "category": "Drone profissional",
+    "overview": "Aeronave multirrotor para operações como inspeção e mapeamento. Consulte o guia oficial para identificar a versão instalada.",
+    "documentation": "https://www.parrot.com/en/drones/anafi-ai"
   }
 ]

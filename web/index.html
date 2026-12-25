@@ -4,10 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101915">
-  <title>RoboGuard — Análise de robôs</title>
+  <meta name="apple-mobile-web-app-title" content="RoboGuard">
+  <title>RoboGuard — Robôs e drones</title>
   <link rel="stylesheet" href="/app.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
   <script src="/app.js" defer></script>
   <script src="/resposta.js" defer></script>
+  <script src="/install.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#principal">Ir para o conteúdo</a>
@@ -23,9 +28,12 @@
     </div>
   </header>
   <main id="principal" class="layout">
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Análise de robôs</h1>
-      <p>Identifique o modelo pela etiqueta e consulte avisos de segurança e ações de proteção.</p>
+    <section class="intro intro-actions" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Análise de robôs e drones</h1>
+        <p>Identifique o modelo pela etiqueta e consulte avisos de segurança e ações de proteção.</p>
+      </div>
+      <button type="button" class="button secondary" id="install-app" hidden>Instalar RoboGuard</button>
     </section>
 
     <div class="workspace">
@@ -72,7 +80,7 @@
         <div class="manual">
           <label for="robot-select">Selecionar ou confirmar o modelo</label>
           <select id="robot-select"><option value="">Modelo ainda não confirmado</option></select>
-          <p id="robot-details" class="muted" hidden></p>
+          <section id="robot-details" class="equipment-profile" aria-label="Ficha do equipamento" hidden></section>
         </div>
         <p class="privacy"><span aria-hidden="true"></span> A instância processa os quadros sem guardar a mídia.</p>
       </section>
@@ -110,6 +118,11 @@
     </section>
 
   </main>
+  <dialog id="install-help" class="panel install-help" aria-labelledby="install-help-title">
+    <h2 id="install-help-title">Instalar RoboGuard</h2>
+    <p id="install-guidance"></p>
+    <button class="button secondary" id="close-install" type="button">Fechar</button>
+  </dialog>
   <footer class="footer">
     <span>RoboGuard</span>
     <a href="https://github.com/jadeciribelli/ROBOGUARD">Projeto de código aberto</a>

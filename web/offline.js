@@ -1,9 +1,9 @@
 "use strict";
 
 const prefix = "roboguard-emergencia-";
-const cacheName = `${prefix}2`;
+const cacheName = `${prefix}3`;
 const responsePath = "/resposta";
-const staticPaths = ["/app.css", "/resposta.js"];
+const staticPaths = ["/app.css", "/resposta.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
